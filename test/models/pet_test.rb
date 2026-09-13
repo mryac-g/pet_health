@@ -130,13 +130,18 @@ class PetTest < ActiveSupport::TestCase
 
   test "summary_text groups by date instead of record_type when group_by is date" do
     pet = users(:one).pets.create!(name: "ポチ", species: :dog)
-    weight_record = pet.care_records.create!(record_type: :weight, recorded_at: "2026-08-10 09:00", weight_attributes: { weight: 4.2 })
-    meal_record = pet.care_records.create!(record_type: :meal, recorded_at: "2026-08-10 12:00", meal_attributes: { amount: 100 })
-    other_day = pet.care_records.create!(record_type: :weight, recorded_at: "2026-08-05 09:00", weight_attributes: { weight: 4.0 })
+    # summary_textのデフォルト期間(直近30日)は実行時の現在日時を基準に計算されるため、
+    # fixtureの日時も絶対値ではなく相対値にしておかないと、時間の経過とともに
+    # デフォルト期間から外れてテストが自然に壊れてしまう
+    target_date = 5.days.ago.to_date
+    other_date = 10.days.ago.to_date
+    weight_record = pet.care_records.create!(record_type: :weight, recorded_at: target_date.to_time.change(hour: 9), weight_attributes: { weight: 4.2 })
+    meal_record = pet.care_records.create!(record_type: :meal, recorded_at: target_date.to_time.change(hour: 12), meal_attributes: { amount: 100 })
+    other_day = pet.care_records.create!(record_type: :weight, recorded_at: other_date.to_time.change(hour: 9), weight_attributes: { weight: 4.0 })
 
     text = pet.summary_text(group_by: "date")
 
-    assert_includes text, "■ 2026/08/10"
+    assert_includes text, "■ #{target_date.strftime('%Y/%m/%d')}"
     assert_includes text, "体重: 4.2kg"
     assert_includes text, "食事: "
     assert_not_includes text, "■ 体重"
