@@ -342,17 +342,16 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
   test "summary groups by date instead of record_type when group_by=date is selected" do
     sign_in users(:one)
     pet = pets(:one)
-    # summaryのデフォルト期間(直近30日)は実行時の現在日時を基準に計算されるため、
-    # fixtureの日時も絶対値ではなく相対値にしておかないと、時間の経過とともに
-    # デフォルト期間から外れてテストが自然に壊れてしまう
-    target_date = 5.days.ago.to_date
-    weight_record = pet.care_records.create!(record_type: :weight, recorded_at: target_date.to_time.change(hour: 9), weight_attributes: { weight: 4.2 })
-    meal_record = pet.care_records.create!(record_type: :meal, recorded_at: target_date.to_time.change(hour: 12), meal_attributes: { amount: 100 })
+    weight_record = pet.care_records.create!(record_type: :weight, recorded_at: "2026-08-10 09:00", weight_attributes: { weight: 4.2 })
+    meal_record = pet.care_records.create!(record_type: :meal, recorded_at: "2026-08-10 12:00", meal_attributes: { amount: 100 })
 
-    get summary_pet_path(pet, group_by: "date", record_types: %w[weight meal])
+    # このテストの目的はgroup_by: dateのグルーピング挙動であり、デフォルト期間(直近30日)の
+    # 挙動ではない(そちらは別テストでカバー済み)ため、from/toを明示して実行時刻に依存しない
+    # 自己完結したテストにする
+    get summary_pet_path(pet, group_by: "date", record_types: %w[weight meal], from: "2026-08-01", to: "2026-08-15")
 
     assert_response :success
-    assert_includes @response.body, "■ #{target_date.strftime('%Y/%m/%d')}"
+    assert_includes @response.body, "■ 2026/08/10"
     assert_includes @response.body, "体重: 4.2kg"
     assert_not_includes @response.body, "■ 体重"
 
