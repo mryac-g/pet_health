@@ -134,7 +134,10 @@ class PetTest < ActiveSupport::TestCase
     meal_record = pet.care_records.create!(record_type: :meal, recorded_at: "2026-08-10 12:00", meal_attributes: { amount: 100 })
     other_day = pet.care_records.create!(record_type: :weight, recorded_at: "2026-08-05 09:00", weight_attributes: { weight: 4.0 })
 
-    text = pet.summary_text(group_by: "date")
+    # このテストの目的はgroup_by: dateのグルーピング挙動であり、デフォルト期間(直近30日)の
+    # 挙動ではない(そちらは別テストでカバー済み)ため、from/toを明示して実行時刻に依存しない
+    # 自己完結したテストにする
+    text = pet.summary_text(from: Date.parse("2026-08-01"), to: Date.parse("2026-08-15"), group_by: "date")
 
     assert_includes text, "■ 2026/08/10"
     assert_includes text, "体重: 4.2kg"
