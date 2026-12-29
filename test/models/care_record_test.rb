@@ -103,7 +103,7 @@ class CareRecordTest < ActiveSupport::TestCase
     )
 
     assert_equal "100.0g(半分食べた)", meal_record.detail_summary
-    assert_equal "100.0g(200.0g)", meal_record.detail_summary(reflect_meal_completion_rate: true)
+    assert_equal "100.0g(50.0g)", meal_record.detail_summary(reflect_meal_completion_rate: true)
   end
 
   test "detail_summary falls back to the normal amount when reflect_meal_completion_rate is true but no completion_rate was recorded" do
@@ -119,7 +119,7 @@ class CareRecordTest < ActiveSupport::TestCase
     series = CareRecord.build_graph_series("meal", [with_rate, without_rate], reflect_meal_completion_rate: true)
 
     assert_equal "食事量(完食率換算)", series.first[:label]
-    assert_equal [200.0, 80.0], series.first[:points].map { |p| p[:y] }
+    assert_equal [50.0, 80.0], series.first[:points].map { |p| p[:y] }
   end
 
   test "build_graph_series plots the raw amount when reflect_meal_completion_rate is false" do

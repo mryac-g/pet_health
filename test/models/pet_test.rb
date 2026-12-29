@@ -220,7 +220,7 @@ class PetTest < ActiveSupport::TestCase
 
     series_by_type = pet.summary_graph_series(record_types: %w[meal], reflect_meal_completion_rate: true)
 
-    assert_equal [200.0], series_by_type["meal"].first[:points].map { |p| p[:y] }
+    assert_equal [50.0], series_by_type["meal"].first[:points].map { |p| p[:y] }
   end
 
   test "completion_rate_meals_in_range? is true only when a meal with a completion_rate falls within the range" do

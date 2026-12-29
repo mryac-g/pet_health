@@ -283,7 +283,7 @@ class PetsControllerTest < ActionDispatch::IntegrationTest
     get summary_pet_path(pet, period: "all", record_types: ["meal"], reflect_meal_completion_rate: "1")
 
     assert_response :success
-    assert_includes @response.body, "100.0g(200.0g)"
+    assert_includes @response.body, "100.0g(50.0g)"
     assert_select "canvas[data-line-chart-label-value=?]", "食事量(完食率換算)"
   end
 

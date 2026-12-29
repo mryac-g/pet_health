@@ -108,12 +108,12 @@ class CareRecord < ApplicationRecord
     end
   end
 
-  # 完食率が入力されている場合のみ、量を完食率で割った実質量に換算する。
-  # 完食率0はゼロ除算になるため、通常のamountのまま扱う
+  # 完食率が入力されている場合のみ、量に完食率を掛けた実質量に換算する。
+  # 完食率0は選択肢にないため、未入力と同じく通常のamountのまま扱う
   def self.meal_completion_rate_adjusted_amount(meal)
     return meal.amount if meal.completion_rate.blank? || meal.completion_rate.zero?
 
-    meal.amount.to_f / (meal.completion_rate.to_f / 100.0)
+    meal.amount.to_f * (meal.completion_rate.to_f / 100.0)
   end
 
   # each_sliceのようにmax_size件ずつ機械的に区切ると、末尾のグラフだけ極端に
