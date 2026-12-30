@@ -23,7 +23,7 @@ class CareRecord < ApplicationRecord
   accepts_nested_attributes_for :care, reject_if: :all_blank
 
   # 注意: 既存データの整合性のため、新しい記録の種類は必ず末尾に追加すること(番号を変更しない)
-  enum record_type: {
+  enum :record_type, {
     meal: 0,
     weight: 1,
     temperature: 2,

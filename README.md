@@ -145,7 +145,7 @@
   - 選定技術: Ruby 3.3.x
   - 実装フェーズ: MVP
 - **フレームワーク**
-  - 選定技術: Ruby on Rails 7.1.x
+  - 選定技術: Ruby on Rails 7.2.x
   - 実装フェーズ: MVP
 - **UI/UIデザイン**
   - 選定技術: Tailwind CSS / DaisyUI

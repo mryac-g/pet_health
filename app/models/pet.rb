@@ -10,7 +10,7 @@ class Pet < ApplicationRecord
   has_many :care_records, dependent: :destroy
   has_many :pet_record_types, dependent: :destroy, autosave: true
 
-  enum species: { dog: 0, cat: 1, rabbit: 2, bird: 3, other: 4 }
+  enum :species, { dog: 0, cat: 1, rabbit: 2, bird: 3, other: 4 }
 
   SPECIES_LABELS = { "dog" => "犬", "cat" => "猫", "rabbit" => "うさぎ", "bird" => "鳥", "other" => "その他" }.freeze
 
